@@ -1,0 +1,30 @@
+PRACTICAL 5: ONE BIT ARQ
+============================================================
+
+AIM
+- Reliable stop-and-wait transmission using alternating sequence bits.
+
+CONCEPTS
+- One outstanding frame; sequence 0/1; ACK confirms frame; timeout triggers retry; receiver discards duplicates.
+
+IMPLEMENTATION / WORKING
+- For supplied 5.cpp: compile g++ -std=c++14 5.cpp -o 5.exe -static -lws2_32.
+- Terminal 1: .\5.exe recv loss.
+- Terminal 2: .\5.exe send ABCD.
+- Receiver accepts expected bit, toggles it, suppresses first ACK 1 in loss mode.
+- Sender waits 2000 ms, retries up to three total attempts.
+- Restart receiver before each test.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Loopback capture; udp.port == 5002.
+- Expected DATA 0 A, ACK 0, DATA 1 B, DATA 1 B (after ~2s), ACK 1, DATA 0 C, ACK 0, DATA 1 D, ACK 1.
+- Normal mode recv gives 8 datagrams; loss mode gives 9. 5tcp.cpp uses TCP instead; compile separately and filter tcp.port == 5002.
+
+QUICK VIVA
+- Why one bit?
+- Distinguish current frame from previous retry.
+- Why UDP?
+- Reliability implemented by application.
+- Why duplicate ACK?
+- Sender may have missed original ACK.
+

@@ -1,0 +1,29 @@
+PRACTICAL 4: CRC
+============================================================
+
+AIM
+- Detect transmission errors using polynomial division.
+
+CONCEPTS
+- CRC uses modulo-2 division (XOR, no carries).
+- Generator degree r determines remainder length.
+- CRC detects errors; ordinary CRC does not itself correct them.
+- Retransmission can recover corrupted data.
+
+IMPLEMENTATION / WORKING
+- Append r zeros to data, divide by generator, replace zeros with remainder.
+- Receiver divides received codeword; nonzero remainder indicates detected error.
+- Test data 1101, generator 1011: remainder 001, codeword 1101001.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Send codeword and deliberately corrupted codeword through socket; inspect payload with actual UDP/TCP port filter.
+- Receiver reports valid/error; if implemented, request retransmission.
+
+QUICK VIVA
+- Why XOR?
+- Modulo-2 arithmetic.
+- CRC vs Hamming?
+- CRC mainly detection, Hamming single-bit correction.
+- Zero remainder?
+- No detected error, not proof of perfect data.
+

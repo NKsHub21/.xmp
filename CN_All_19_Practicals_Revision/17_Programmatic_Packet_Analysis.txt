@@ -1,0 +1,25 @@
+PRACTICAL 17: PROGRAMMATIC PACKET ANALYSIS
+============================================================
+
+AIM
+- Parse captured Ethernet, IPv4, TCP and UDP packets using a program.
+
+CONCEPTS
+- Packet capture library Npcap/libpcap or offline pcap reader; network byte order big endian; variable IP and TCP header lengths.
+
+IMPLEMENTATION / WORKING
+- Open capture or live interface; check link type and captured length; parse Ethernet EtherType (handle VLAN if present); IPv4 IHL*4, protocol; TCP data offset*4 or UDP fixed 8-byte header; convert multibyte fields using ntohs/ntohl.
+- Skip unsupported/truncated packets and noninitial IP fragments for transport parsing.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Compare program output against Wireshark for same packet: MACs, IPs, ports, TTL, TCP flags, UDP length.
+- Use real Ethernet capture, not loopback if Ethernet required.
+
+QUICK VIVA
+- Why bounds checks?
+- Prevent invalid memory access.
+- Why ntohs?
+- Convert network byte order.
+- Npcap needed?
+- For live capture on Windows.
+

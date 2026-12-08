@@ -1,0 +1,35 @@
+CN PRACTICAL REVISION
+
+19 experiment notes, numbered as in your syllabus.
+These are conceptual study guides, not complete source code or actual captures. Only Practical 5 is based on your supplied implementation; other ports and algorithms are illustrative unless specified.
+
+WINDOWS EXECUTION
+Refresh PATH if g++ is not recognized:
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+g++ --version
+g++ -std=c++14 source.cpp -o app.exe -static -lws2_32
+Use -lws2_32 for Winsock programs; packet capture programs may need additional Npcap SDK libraries.
+
+WIRESHARK
+Start capture before sending data. Select loopback for localhost, Ethernet/Wi-Fi for two machines. Start receiver before sender. Use actual port from code. Display filters do not stop other traffic being captured. Follow TCP/UDP Stream to inspect payloads. Stop capture and save .pcapng. Use only authorized lab traffic. Packet Tracer simulations are not actual Wireshark captures.
+
+INDEX
+1. Line Encoding
+2. Small Networks and Commands
+3. Hamming Code
+4. CRC
+5. One Bit ARQ
+6. Go Back N ARQ
+7. Selective Repeat ARQ
+8. Single Area OSPFv2
+9. RIP Routing
+10. TCP Hello and File Transfer
+11. TCP Arithmetic and Trigonometry Calculator
+12. TCP Audio and Video Transfer
+13. UDP File Transfer
+14. Packet Format Analysis
+15. Subnetting
+16. DNS Lookup
+17. Programmatic Packet Analysis
+18. TCP Multithreaded Chat
+19. UDP Multithreaded Chat

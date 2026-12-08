@@ -1,0 +1,32 @@
+PRACTICAL 1: LINE ENCODING
+============================================================
+
+AIM
+- Convert digital bits into electrical signal levels.
+
+CONCEPTS
+- Unipolar NRZ: 1=+V, 0=0.
+- Polar NRZ-L: choose 1=+V, 0=-V.
+- NRZ-I: transition at start for 1, no transition for 0.
+- Bipolar AMI: 0=0, successive 1s alternate +V and -V.
+- Manchester: mid-bit transition always; choose 0=high-to-low, 1=low-to-high.
+- Differential Manchester: mid-bit transition always; 0=start transition, 1=no start transition.
+- Conventions may vary.
+
+IMPLEMENTATION / WORKING
+- Read binary string; maintain previous level for NRZ-I and differential Manchester and previous pulse polarity for AMI; print or plot levels for each bit or half-bit.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Test 10110.
+- AMI gives +V,0,-V,+V,0.
+- Manchester provides clock recovery; NRZ may lose synchronization during long constant runs.
+- No Wireshark required for signal simulation.
+
+QUICK VIVA
+- What is baud rate?
+- Symbols per second.
+- Why Manchester?
+- Self-clocking.
+- What is DC component?
+- Average signal level.
+

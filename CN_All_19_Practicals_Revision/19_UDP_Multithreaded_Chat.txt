@@ -1,0 +1,26 @@
+PRACTICAL 19: UDP MULTITHREADED CHAT
+============================================================
+
+AIM
+- Exchange messages concurrently using connectionless UDP sockets.
+
+CONCEPTS
+- UDP sendto/recvfrom; each peer binds its own port; no listen/accept or handshake; threads permit simultaneous send/receive.
+
+IMPLEMENTATION / WORKING
+- Example peer A binds 5000 and sends to 5001; peer B binds 5001 and sends to 5000; use 127.0.0.1 for same PC or actual LAN IPs.
+- Receive thread prints messages; main thread sends; use timeout or other controlled shutdown and join.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Filter udp.port == 5000 || udp.port == 5001 for this example.
+- Send both ways; inspect source/destination ports and payload.
+- No TCP handshake or automatic ACK.
+
+QUICK VIVA
+- Why different ports on same PC?
+- Distinct endpoints.
+- Is UDP reliable?
+- No.
+- Why recvfrom?
+- Returns sender address.
+

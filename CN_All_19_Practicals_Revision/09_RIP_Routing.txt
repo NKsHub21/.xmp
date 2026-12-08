@@ -1,0 +1,21 @@
+PRACTICAL 9: RIP ROUTING
+============================================================
+
+AIM
+- Exchange IPv4 routes dynamically using RIPv2.
+
+CONCEPTS
+- Distance-vector protocol; hop count metric; maximum usable 15 hops, 16 unreachable; UDP 520; periodic updates typically 30 seconds.
+
+IMPLEMENTATION / WORKING
+- Configure interfaces and no shutdown; router rip; version 2; no auto-summary; network 10.0.0.0; network 192.168.1.0 (use applicable directly connected major networks on each router).
+
+EXECUTION / EXPECTED OBSERVATIONS
+- show ip protocols; show ip route rip; ping remote LAN; Packet Tracer simulation RIP; real Wireshark filter rip or udp.port == 520.
+
+QUICK VIVA
+- RIP vs OSPF?
+- Hop count vs cost; distance vector vs link state.
+- Why no auto-summary?
+- Preserve subnet routes.
+

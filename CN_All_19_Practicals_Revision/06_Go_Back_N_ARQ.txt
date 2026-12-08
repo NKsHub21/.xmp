@@ -1,0 +1,24 @@
+PRACTICAL 6: GO BACK N ARQ
+============================================================
+
+AIM
+- Send multiple outstanding frames using a sliding window.
+
+CONCEPTS
+- Sender window N; receiver window 1; cumulative ACKs; out-of-order frames discarded; timeout retransmits oldest unacknowledged frame and later outstanding frames.
+- For m-bit sequence numbers N <= 2^m-1.
+
+IMPLEMENTATION / WORKING
+- Maintain base and nextSeq; send until window full; advance base on cumulative ACK; simulate loss of frame 1; on timeout resend outstanding frames starting at base.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Capture actual socket port; inspect sequence IDs and repeated frames.
+- Example window 4: send 0,1,2,3; lose 1; receiver accepts 0, discards 2,3; sender resends 1,2,3.
+- ACK convention may identify last received or next expected.
+
+QUICK VIVA
+- Why cumulative ACK?
+- One ACK confirms a range.
+- Why receiver window 1?
+- Only in-order frames accepted.
+

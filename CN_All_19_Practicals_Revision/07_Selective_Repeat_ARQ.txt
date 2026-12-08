@@ -1,0 +1,23 @@
+PRACTICAL 7: SELECTIVE REPEAT ARQ
+============================================================
+
+AIM
+- Retransmit only missing or unacknowledged frames.
+
+CONCEPTS
+- Both sides maintain windows; receiver buffers out-of-order frames; individual ACKs; per-frame timeout.
+- For m-bit sequence numbers window <= 2^(m-1).
+
+IMPLEMENTATION / WORKING
+- Send 0,1,2,3; simulate loss of 1; receiver buffers 2,3 and ACKs them; sender retries 1; receiver delivers ordered data.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Capture actual socket port; identify ACKs for 2,3 before retransmitted 1.
+- Compare with GBN which retransmits later outstanding frames too.
+
+QUICK VIVA
+- Why buffer?
+- Preserve out-of-order data.
+- Why half sequence space?
+- Avoid confusing old and new frames.
+

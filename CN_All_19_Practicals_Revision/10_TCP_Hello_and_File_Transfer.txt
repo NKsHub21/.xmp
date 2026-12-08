@@ -1,0 +1,26 @@
+PRACTICAL 10: TCP HELLO AND FILE TRANSFER
+============================================================
+
+AIM
+- Exchange messages and files using TCP sockets.
+
+CONCEPTS
+- TCP reliable ordered byte stream; server bind/listen/accept; client connect; send/recv; close.
+- Three-way handshake SYN,SYN-ACK,ACK.
+
+IMPLEMENTATION / WORKING
+- Hello: server receives message and replies.
+- File: send filename/size using agreed framing, then binary chunks; receiver loops until declared size received.
+- Handle partial send/recv.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Start server, capture correct interface, start client.
+- Filter tcp.port == actual_port; Follow TCP Stream; inspect handshake, payload and termination.
+- Compare file size/hash.
+
+QUICK VIVA
+- Why TCP?
+- Reliable ordered bytes.
+- Why framing?
+- TCP has no message boundaries. accept returns connected socket.
+

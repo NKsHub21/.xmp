@@ -1,0 +1,27 @@
+PRACTICAL 2: SMALL NETWORKS AND COMMANDS
+============================================================
+
+AIM
+- Connect 2–4 computers and test network connectivity.
+
+CONCEPTS
+- Switch forwards frames using MAC addresses; hub repeats signals; router forwards IP packets; access point bridges wireless clients to LAN.
+- NIC provides network interface.
+
+IMPLEMENTATION / WORKING
+- Connect PCs to switch using Ethernet cables or associate wireless clients with AP SSID.
+- Assign 192.168.1.10–13 /24; use gateway 192.168.1.1 only if router exists.
+- In Packet Tracer connect switch to router, configure router interface IP and no shutdown; switch ports: switchport mode access; switchport access vlan 10 (create vlan 10 first and keep peers in same VLAN).
+
+EXECUTION / EXPECTED OBSERVATIONS
+- ping tests reachability; pathping measures path/loss; ipconfig /all (Windows) or ifconfig/ip addr (Linux) shows interfaces; arp -a shows IP-MAC cache; netstat -ano shows sockets; nbtstat -n shows local NetBIOS names; nslookup example.com resolves DNS; route print shows routes; tracert example.com traces hops; nmap -sn 192.168.1.0/24 discovers hosts on your authorized lab network.
+- Wireshark: arp or icmp.
+
+QUICK VIVA
+- Switch vs router?
+- Layer 2 vs Layer 3.
+- Why unique IP?
+- Avoid conflicts.
+- What is VLAN?
+- Logical broadcast domain.
+

@@ -1,0 +1,27 @@
+PRACTICAL 14: PACKET FORMAT ANALYSIS
+============================================================
+
+AIM
+- Inspect Ethernet, IPv4, TCP and UDP headers in Wireshark.
+
+CONCEPTS
+- Ethernet: destination/source MAC, EtherType (14-byte basic header).
+- IPv4: version, IHL, total length, TTL, protocol, checksum, source/destination IP (20-byte minimum).
+- TCP: ports, seq, ack, flags, window, checksum (20-byte minimum).
+- UDP: ports, length, checksum (8 bytes).
+
+IMPLEMENTATION / WORKING
+- Capture Ethernet or Wi-Fi traffic while pinging peer and running TCP/UDP applications.
+- Expand each protocol layer in packet details; record fields.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Filters: eth, ip, tcp, udp; tcp.flags.syn == 1.
+- Loopback does not show real Ethernet MAC headers; Wi-Fi capture may show Ethernet-like headers unless monitor mode is supported.
+- FCS often absent.
+
+QUICK VIVA
+- EtherType IPv4? 0x0800.
+- IP protocol TCP/UDP? 6/17.
+- TTL?
+- Limits forwarding hops.
+

@@ -1,0 +1,24 @@
+PRACTICAL 12: TCP AUDIO AND VIDEO TRANSFER
+============================================================
+
+AIM
+- Transfer binary media files reliably.
+
+CONCEPTS
+- Audio/video are byte sequences; binary mode prevents text conversion; TCP segmentation is independent of application chunks.
+
+IMPLEMENTATION / WORKING
+- Open source ios::binary; send metadata and file length; loop sending chunks; receiver writes binary chunks until exact length; verify size/hash and play file.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Capture TCP port; inspect handshake, segments, ACKs, termination; use Follow TCP Stream carefully for binary data.
+- File need not fit in one packet.
+
+QUICK VIVA
+- Why binary mode?
+- Preserve bytes.
+- Is file transfer streaming playback?
+- Not necessarily.
+- Why chunking?
+- Bounded memory.
+

@@ -1,0 +1,25 @@
+PRACTICAL 13: UDP FILE TRANSFER
+============================================================
+
+AIM
+- Transfer script, text, audio and video files over UDP.
+
+CONCEPTS
+- UDP datagrams preserve message boundaries but do not guarantee delivery/order.
+- Large datagrams may fragment; small chunks reduce risk.
+
+IMPLEMENTATION / WORKING
+- Send metadata with filename, size and transfer ID; send numbered chunks (e.g. 1024 bytes); receiver tracks sequence and writes in order; use ACK/retry or report missing chunks; explicit end and verification.
+- Test each of four file types separately.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Filter udp.port == actual_port; inspect datagram lengths and payload.
+- Compare original and received hashes.
+- Without reliability logic, successful delivery is not guaranteed.
+
+QUICK VIVA
+- UDP vs TCP?
+- No handshake or built-in retransmission.
+- Why sequence IDs?
+- Detect missing/out-of-order chunks.
+

@@ -1,0 +1,27 @@
+PRACTICAL 8: SINGLE AREA OSPFV2
+============================================================
+
+AIM
+- Configure IPv4 dynamic routing using OSPF area 0.
+
+CONCEPTS
+- Link-state protocol; hello discovers neighbors; LSAs describe topology; SPF/Dijkstra computes shortest paths by cost; IP protocol 89.
+
+IMPLEMENTATION / WORKING
+- Example R1-R2 link 10.0.12.0/30, R2-R3 link 10.0.23.0/30; LANs 192.168.1.0/24 and 192.168.3.0/24.
+- Assign interface addresses and no shutdown.
+- On each router: router ospf 10; network <directly connected network> <wildcard> area 0. /30 wildcard 0.0.0.3; /24 wildcard 0.0.0.255.
+- Set LAN passive if appropriate.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- show ip ospf neighbor; show ip route ospf; ping remote LAN; traceroute.
+- Packet Tracer simulation mode inspect OSPF and ICMP.
+- Neighbor FULL expected on point-to-point links.
+
+QUICK VIVA
+- Why area 0?
+- Backbone.
+- Metric?
+- Cost, typically based on bandwidth.
+- Process ID locally significant.
+

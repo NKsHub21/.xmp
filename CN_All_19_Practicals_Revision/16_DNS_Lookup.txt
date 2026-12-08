@@ -1,0 +1,24 @@
+PRACTICAL 16: DNS LOOKUP
+============================================================
+
+AIM
+- Resolve hostname to IP and reverse IP to hostname.
+
+CONCEPTS
+- DNS A record IPv4; AAAA IPv6; PTR reverse lookup; usually UDP 53, TCP also used.
+- URL includes scheme/path, DNS resolves hostname only.
+
+IMPLEMENTATION / WORKING
+- C++ Winsock: WSAStartup; getaddrinfo(host) for forward lookup; inet_ntop to print addresses; getnameinfo with NI_NAMEREQD for reverse lookup; freeaddrinfo; WSACleanup.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Test nslookup example.com and nslookup <IP>; Wireshark dns or udp.port == 53.
+- Cached or encrypted DNS may not appear.
+- Reverse PTR may be absent and does not recover full URL.
+
+QUICK VIVA
+- What is resolver?
+- Queries DNS on behalf of client.
+- A vs PTR?
+- Forward vs reverse.
+

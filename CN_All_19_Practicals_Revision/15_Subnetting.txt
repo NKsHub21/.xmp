@@ -1,0 +1,23 @@
+PRACTICAL 15: SUBNETTING
+============================================================
+
+AIM
+- Divide network into smaller IP networks and verify connectivity.
+
+CONCEPTS
+- CIDR prefix gives network bits; host bits h give 2^h addresses, typically 2^h-2 usable for ordinary LAN subnets.
+- Network address is IP AND mask.
+
+IMPLEMENTATION / WORKING
+- Split 192.168.1.0/24 into four /26 networks: .0, .64, .128, .192; mask 255.255.255.192.
+- First usable .1-.62, broadcast .63; second .65-.126, broadcast .127; third .129-.190, broadcast .191; fourth .193-.254, broadcast .255.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- In Packet Tracer assign PCs within subnets; ping same subnet; for different subnets configure router interfaces/gateways and routes.
+- Verify ipconfig and show ip route.
+
+QUICK VIVA
+- Why subnet?
+- Smaller broadcast domains and address planning.
+- Wildcard /26? 0.0.0.63.
+

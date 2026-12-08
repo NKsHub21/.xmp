@@ -1,0 +1,25 @@
+PRACTICAL 18: TCP MULTITHREADED CHAT
+============================================================
+
+AIM
+- Enable simultaneous sending and receiving using TCP.
+
+CONCEPTS
+- Threads run concurrent tasks; blocking recv waits for data; TCP connection per peer; mutex protects shared state if needed.
+
+IMPLEMENTATION / WORKING
+- Server bind/listen/accept; client connect; create receive thread while main thread reads input and sends framed messages.
+- For multiple clients use per-client threads and synchronized client list.
+- On exit signal shutdown, unblock recv, join threads, close sockets.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Start server then client; send messages both directions; filter tcp.port == actual_port; Follow TCP Stream; observe handshake and bidirectional payload.
+
+QUICK VIVA
+- Why multithreading?
+- Receive while typing.
+- Why mutex?
+- Prevent race conditions.
+- TCP message boundaries?
+- Must implement framing.
+

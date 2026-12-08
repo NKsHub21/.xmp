@@ -1,0 +1,22 @@
+PRACTICAL 11: TCP ARITHMETIC AND TRIGONOMETRY CALCULATOR
+============================================================
+
+AIM
+- Client sends calculation request; server returns result.
+
+CONCEPTS
+- Request-response application protocol; arithmetic +,-,*,/; trig sin,cos,tan; radians vs degrees.
+
+IMPLEMENTATION / WORKING
+- Server listens; client sends operation and operands; parse and validate; reject divide by zero; convert degrees to radians using angle*pi/180; handle undefined tan near 90 degrees; return result.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Example ADD 4 5 -> 9; SIN 30 degrees -> 0.5.
+- Capture tcp.port == actual_port; Follow TCP Stream shows request/response.
+
+QUICK VIVA
+- Why server-side calculation?
+- Centralized processing.
+- Why radians?
+- Standard C++ trig functions use radians.
+

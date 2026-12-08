@@ -1,0 +1,28 @@
+PRACTICAL 3: HAMMING CODE
+============================================================
+
+AIM
+- Detect and correct a single-bit error in ASCII data.
+
+CONCEPTS
+- Parity bits occupy positions 1,2,4,8.
+- For m data bits choose r such that 2^r >= m+r+1; 7-bit ASCII uses 4 parity bits (11 total), 8-bit uses 4 (12 total).
+- Syndrome identifies a single erroneous position.
+
+IMPLEMENTATION / WORKING
+- Convert character to binary; insert parity slots; compute even parity for positions whose binary index includes each parity bit.
+- Flip one bit for test; receiver recomputes parity, forms syndrome, flips indicated bit if valid.
+
+EXECUTION / EXPECTED OBSERVATIONS
+- Send encoded string over lab socket; start loopback capture for localhost or Ethernet/Wi-Fi for two machines; filter by actual port and protocol.
+- Compare original, corrupted and corrected bits.
+- Standard Hamming alone cannot reliably distinguish all double errors; extended Hamming adds overall parity.
+
+QUICK VIVA
+- Why powers of two?
+- Each parity checks a distinct index bit.
+- Syndrome zero?
+- No detected error.
+- SECDED?
+- Single error correction, double error detection.
+
